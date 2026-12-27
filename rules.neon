@@ -1,5 +1,9 @@
 services:
     -
+        class: IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\NoImplicitlyCalledInterfacesRule
+        tags:
+            - phpstan.rules.rule
+    -
         class: IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\NoMagicMethodsRule
         tags:
             - phpstan.rules.rule

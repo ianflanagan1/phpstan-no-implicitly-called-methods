@@ -1,6 +1,6 @@
 # phpstan-no-implicitly-called-methods
 
-Two PHPStan rules, published as a Composer package, that report a magic method other than the constructor, unless a package's interface or class has it, and a property hook with a body.
+Three PHPStan rules, published as a Composer package, that report code PHP runs with no call that names it: a magic method other than the constructor, a property hook with a body, and an implementation of `ArrayAccess`, `Countable`, `Iterator`, `IteratorAggregate` or `JsonSerializable`. A magic method or interface that a package's interface or class has is allowed.
 
 ## Checks
 

@@ -1,6 +1,6 @@
 {
     "name": "ianflanagan1/phpstan-no-implicitly-called-methods",
-    "description": "Two PHPStan rules reporting a magic method other than the constructor, and a property hook",
+    "description": "Three PHPStan rules reporting methods PHP runs with no call that names them: magic methods, property hooks, and those of interfaces such as JsonSerializable",
     "type": "phpstan-extension",
     "license": "MIT",
     "keywords": [
@@ -8,6 +8,7 @@
         "phpstan-extension",
         "phpstan-rule",
         "magic methods",
+        "JsonSerializable",
         "property hooks",
         "static analysis"
     ],

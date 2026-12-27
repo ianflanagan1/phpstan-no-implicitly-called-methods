@@ -1,6 +1,6 @@
 # phpstan-no-implicitly-called-methods
 
-Two PHPStan rules that report a magic method other than the constructor, and a property hook. PHP runs either with no call that names it, so someone reading the code that sets it off can't see that anything runs.
+Three PHPStan rules that report a magic method other than the constructor, a property hook, and a class that implements an interface such as `JsonSerializable`. PHP runs the code of each with no call that names it, so someone reading the code that sets it off can't see that anything runs.
 
 ## Installation
 
@@ -58,9 +58,24 @@ interface Sized
 }
 ```
 
-## What it doesn't reach
+## Interfaces
 
-A method that PHP runs because of an interface the class implements, such as `JsonSerializable::jsonSerialize()`, `Countable::count()` or `ArrayAccess::offsetGet()`.
+A class, enum or interface that takes on one of these is reported as `noImplicitlyCalledMethods.interface`:
+
+| Interface | What runs its methods | Do instead |
+|---|---|---|
+| `ArrayAccess` | `$object[…]` | Give the class methods with names of their own, such as `get($key)` |
+| `Countable` | `count()` | Give the class a method with a name of its own, such as `size()` |
+| `Iterator`, `IteratorAggregate` | `foreach` | Give the class a method that returns a list, or a generator where the items are too many to hold at once |
+| `JsonSerializable` | `json_encode()` | Build an array of the values where they are written out, and encode that |
+
+It is reported once, where it is taken on: not again in a class that extends or implements the one reported. One of PHP's interfaces that extends one of these, such as `SeekableIterator`, is reported too.
+
+Allowed:
+
+- one that a package's class or interface has, in a class that extends or implements it
+- one that a class of PHP's has, such as `ArrayObject`, in a class that extends it
+- passing PHP's own objects, such as an `ArrayIterator` or a generator, to `foreach` or `count()`
 
 ## Development
 
