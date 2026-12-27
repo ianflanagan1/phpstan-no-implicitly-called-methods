@@ -23,16 +23,17 @@ final class NoImplicitlyCalledInterfacesRuleTest extends RuleTestCase
     public function test_each_interface_is_reported_where_it_is_taken_on_unless_a_package_did_so(): void
     {
         $this->analyse([__DIR__.'/data/interfaces.php'], [
-            self::interface(19, 'JsonSerializable', '`json_encode()`', self::JSON),
-            self::interface(32, 'ArrayAccess', '`$object[…]`', 'Give the class methods with names of their own, such as `get($key)`, and call those.'),
-            self::interface(32, 'Countable', '`count()`', self::COUNT),
-            self::interface(32, 'IteratorAggregate', '`foreach`', self::LOOP),
-            self::interface(36, 'Iterator', '`foreach`', self::LOOP),
-            self::interface(40, 'Iterator', '`foreach`', self::LOOP),
-            self::interface(44, 'JsonSerializable', '`json_encode()`', self::JSON),
-            self::interface(55, 'Countable', '`count()`', self::COUNT),
-            self::interface(63, 'Countable', '`count()`', self::COUNT),
-            self::interface(75, 'JsonSerializable', '`json_encode()`', self::JSON),
+            self::interface(20, 'JsonSerializable', '`json_encode()`', self::JSON),
+            self::interface(33, 'ArrayAccess', '`$object[…]`', 'Give the class methods with names of their own, such as `get($key)`, and call those.'),
+            self::interface(33, 'Countable', '`count()`', self::COUNT),
+            self::interface(33, 'IteratorAggregate', '`foreach`', self::LOOP),
+            self::interface(37, 'Iterator', '`foreach`', self::LOOP),
+            self::interface(41, 'Iterator', '`foreach`', self::LOOP),
+            self::interface(45, 'JsonSerializable', '`json_encode()`', self::JSON),
+            self::interface(56, 'Countable', '`count()`', self::COUNT),
+            self::interface(64, 'Countable', '`count()`', self::COUNT),
+            self::interface(76, 'JsonSerializable', '`json_encode()`', self::JSON),
+            self::interface(96, 'Serializable', '`serialize()` or `unserialize()`', 'Build an array of the values where they are written out, and pass the values read back to a factory method.'),
         ]);
     }
 

@@ -68,6 +68,7 @@ A class, enum or interface that takes on one of these is reported as `noImplicit
 | `Countable` | `count()` | Give the class a method with a name of its own, such as `size()` |
 | `Iterator`, `IteratorAggregate` | `foreach` | Give the class a method that returns a list, or a generator where the items are too many to hold at once |
 | `JsonSerializable` | `json_encode()` | Build an array of the values where they are written out, and encode that |
+| `Serializable` | `serialize()`, `unserialize()` | Build an array of the values where they are written out, and pass the values read back to a factory method |
 
 It is reported once, where it is taken on: not again in a class that extends or implements the one reported. One of PHP's interfaces that extends one of these, such as `SeekableIterator`, is reported too.
 

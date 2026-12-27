@@ -33,6 +33,7 @@ final readonly class NoImplicitlyCalledInterfacesRule implements Rule
         'Iterator' => ['`foreach`', self::LOOP],
         'IteratorAggregate' => ['`foreach`', self::LOOP],
         'JsonSerializable' => ['`json_encode()`', 'Build an array of the values where they are written out, and encode that.'],
+        'Serializable' => ['`serialize()` or `unserialize()`', 'Build an array of the values where they are written out, and pass the values read back to a factory method.'],
     ];
 
     #[Override]

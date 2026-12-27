@@ -14,6 +14,7 @@ use IteratorAggregate;
 use JsonSerializable;
 use Override;
 use SeekableIterator;
+use Serializable;
 use Stringable;
 
 abstract class Json implements JsonSerializable // reported
@@ -90,4 +91,8 @@ abstract class Plain implements Stringable
     {
         yield from new ArrayIterator([1]);
     }
+}
+
+abstract class Old implements Serializable // reported
+{
 }
