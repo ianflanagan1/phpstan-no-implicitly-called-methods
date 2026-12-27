@@ -1,0 +1,9 @@
+services:
+    -
+        class: IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\NoMagicMethodsRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\NoPropertyHooksRule
+        tags:
+            - phpstan.rules.rule
