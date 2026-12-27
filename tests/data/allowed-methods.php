@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data;
+namespace IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\Tests\data;
 
-use IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data\Vendor\Handler;
-use IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data\Vendor\Uri;
+use IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\Tests\data\Vendor\Handler;
+use IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\Tests\data\Vendor\Uri;
 use Override;
 
 final readonly class PlainUri implements Uri

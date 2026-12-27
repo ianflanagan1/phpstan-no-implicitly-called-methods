@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data;
+namespace IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\Tests\data;
 
 interface Sized
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks;
+namespace IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods;
 
 use Override;
 use PhpParser\Node;
@@ -44,7 +44,7 @@ final readonly class NoPropertyHooksRule implements Rule
                 $hook->name->toLowerString(),
                 $isGet ? 'reading' : 'writing',
             ))
-                ->identifier('noMagicMethodsOrPropertyHooks.propertyHook')
+                ->identifier('noImplicitlyCalledMethods.propertyHook')
                 ->line($hook->getStartLine())
                 ->tip($isGet
                     ? 'Work the value out in a method, and call that.'

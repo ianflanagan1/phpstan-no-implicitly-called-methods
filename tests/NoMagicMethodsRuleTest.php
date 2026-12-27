@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests;
+namespace IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\Tests;
 
-use IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\NoMagicMethodsRule;
+use IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\NoMagicMethodsRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;

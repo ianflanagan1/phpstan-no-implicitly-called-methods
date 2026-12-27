@@ -1,5 +1,5 @@
 {
-    "name": "ianflanagan1/phpstan-no-magic-methods-or-property-hooks",
+    "name": "ianflanagan1/phpstan-no-implicitly-called-methods",
     "description": "Two PHPStan rules reporting a magic method other than the constructor, and a property hook",
     "type": "phpstan-extension",
     "license": "MIT",
@@ -27,12 +27,12 @@
     },
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoMagicMethodsOrPropertyHooks\\": "src/"
+            "IanFlanagan\\PhpstanRules\\NoImplicitlyCalledMethods\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoMagicMethodsOrPropertyHooks\\Tests\\": "tests/"
+            "IanFlanagan\\PhpstanRules\\NoImplicitlyCalledMethods\\Tests\\": "tests/"
         },
         "classmap": [
             "tests/data/"

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data;
+namespace IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\Tests\data;
 
-use IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data\Vendor\Failure;
+use IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods\Tests\data\Vendor\Failure;
 use Override;
 use RuntimeException;
 use Stringable;

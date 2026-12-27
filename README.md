@@ -1,25 +1,25 @@
-# phpstan-no-magic-methods-or-property-hooks
+# phpstan-no-implicitly-called-methods
 
 Two PHPStan rules that report a magic method other than the constructor, and a property hook. PHP runs either with no call that names it, so someone reading the code that sets it off can't see that anything runs.
 
 ## Installation
 
 ```sh
-composer require --dev ianflanagan1/phpstan-no-magic-methods-or-property-hooks
+composer require --dev ianflanagan1/phpstan-no-implicitly-called-methods
 ```
 
 With [phpstan/extension-installer](https://github.com/phpstan/extension-installer) the package is enabled automatically. Otherwise, include it in your `phpstan.neon`:
 
 ```neon
 includes:
-    - vendor/ianflanagan1/phpstan-no-magic-methods-or-property-hooks/rules.neon
+    - vendor/ianflanagan1/phpstan-no-implicitly-called-methods/rules.neon
 ```
 
 Requires PHP 8.3+ and PHPStan 2.4+.
 
 ## Magic methods
 
-Reported as `noMagicMethodsOrPropertyHooks.magicMethod`, in a class, interface, trait or enum, whatever the case of the name:
+Reported as `noImplicitlyCalledMethods.magicMethod`, in a class, interface, trait or enum, whatever the case of the name:
 
 | Method | Do instead |
 |---|---|
@@ -38,7 +38,7 @@ PHP's own interfaces and classes don't count: a class needn't implement `Stringa
 
 ## Property hooks
 
-Each `get` and `set` hook with a body, of a promoted property too, is reported as `noMagicMethodsOrPropertyHooks.propertyHook`:
+Each `get` and `set` hook with a body, of a promoted property too, is reported as `noImplicitlyCalledMethods.propertyHook`:
 
 ```php
 final class Box

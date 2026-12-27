@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks;
+namespace IanFlanagan\PhpstanRules\NoImplicitlyCalledMethods;
 
 use Override;
 use PhpParser\Node;
@@ -69,7 +69,7 @@ final readonly class NoMagicMethodsRule implements Rule
 
         return [
             RuleErrorBuilder::message(sprintf('`%s()` is a magic method: %s runs it, with no call that names it.', $name, $trigger))
-                ->identifier('noMagicMethodsOrPropertyHooks.magicMethod')
+                ->identifier('noImplicitlyCalledMethods.magicMethod')
                 ->line($node->getOriginalNode()->name->getStartLine())
                 ->tip($fix)
                 ->build(),
