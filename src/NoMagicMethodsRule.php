@@ -77,13 +77,25 @@ final readonly class NoMagicMethodsRule implements Rule
     }
 
     /**
-     * Whether a class or interface above this one, in a file under vendor/, has the method
+     * Whether a package's class or interface above this one asks for the method: it declares it, or
+     * inherits it from an interface such as Stringable. One it inherits from a class of PHP's, such as
+     * Exception, doesn't count. Nor does a polyfill package's copy of Stringable, which PHPStan 2.4.0
+     * reads in place of PHP's.
      */
     private static function isDeclaredByAPackage(ClassReflection $class, string $method): bool
     {
         foreach ([...$class->getParents(), ...array_values($class->getInterfaces())] as $ancestor) {
-            // PHPStan reads PHP's own classes from files under a vendor/ of its own.
-            if (!$ancestor->isBuiltin() && $ancestor->hasNativeMethod($method) && str_contains(str_replace('\\', '/', $ancestor->getFileName() ?? ''), '/vendor/')) {
+            if ($ancestor->isBuiltin() || $ancestor->getName() === 'Stringable' || ! $ancestor->hasNativeMethod($method)) {
+                continue;
+            }
+
+            if (! str_contains(str_replace('\\', '/', $ancestor->getFileName() ?? ''), '/vendor/')) {
+                continue;
+            }
+
+            $declaring = $ancestor->getNativeMethod($method)->getDeclaringClass();
+
+            if ($declaring->isInterface() || ! $declaring->isBuiltin()) {
                 return true;
             }
         }

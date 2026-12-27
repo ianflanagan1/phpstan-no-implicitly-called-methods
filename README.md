@@ -34,7 +34,7 @@ Allowed:
 - `__construct`
 - one that a package's interface or class has (one in a file under a `vendor/` directory), such as `__toString()` in a class that implements PSR-7's `UriInterface`
 
-PHP's own interfaces and classes don't count: a class needn't implement `Stringable`, nor an exception override `__toString()`.
+PHP's own interfaces and classes don't count: a class needn't implement `Stringable`, nor an exception override `__toString()`, even one that extends a package's exception.
 
 ## Property hooks
 

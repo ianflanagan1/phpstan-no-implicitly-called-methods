@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data;
 
+use IanFlanagan\PhpstanRules\NoMagicMethodsOrPropertyHooks\Tests\data\Vendor\Failure;
 use Override;
 use RuntimeException;
 use Stringable;
@@ -134,4 +135,13 @@ final class NotFound extends RuntimeException
 interface Handles
 {
     public function __invoke(): void; // reported
+}
+
+final class SendFailure extends Failure
+{
+    #[Override]
+    public function __toString(): string // reported
+    {
+        return '';
+    }
 }
